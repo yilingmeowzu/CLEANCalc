@@ -17,7 +17,7 @@
             <div class="badge">Tech Titans</div>
         </div>
 
-        <button class="btn btn-yellow" onclick="showPage('membershipSelection')">Calculate laundry cost →</button>
+        <button class="btn" onclick="showPage('membershipSelection')">Calculate your laundry cost →</button>
 
         <div class="price-section">
             <h2>Price List</h2>
@@ -57,7 +57,7 @@
         </div>
     </div>
 
-    <!-- Services page -->
+    <!-- Service Selection -->
     <div id="serviceSelection" class="container hidden">
         <button class="btn btn-back" onclick="showPage('membershipSelection')">← Back</button>
         <h2>Select a Service</h2>
@@ -72,7 +72,7 @@
         </div>
     </div>
     
-    <!-- Weight input -->
+    <!-- Weight Input -->
     <div id="weightInput" class="container hidden">
         <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2 id="serviceTitle"></h2>
@@ -92,7 +92,7 @@
         </div>
     </div>
 
-    <!-- Laundry items -->
+    <!-- Laundry Items -->
     <div id="itemsPage" class="container hidden">
         <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2>Laundry Items</h2>
@@ -101,10 +101,10 @@
         <button class="btn" onclick="addItemsToOrder()">Add to Order</button>
     </div>
 
-    <!-- add superwash -->
+    <!-- Additional Services (Wash) -->
     <div id="additionalServicesWash" class="container hidden">
         <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
-        <h2>Add superwash?</h2>
+        <h2>Additional Services for Wash</h2>
         <div class="member-badge" id="memberBadge4"></div>
         <div class="input-section">
             <div class="checkbox-group">
@@ -115,13 +115,13 @@
         </div>
     </div>
 
-    <!-- Additional Services -->
+    <!-- Additional Services (Others) -->
     <div id="additionalServices" class="container hidden">
         <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2>Additional Services</h2>
         <div class="member-badge" id="memberBadge5"></div>
         <div class="input-section">
-            <p class="info-text">Choose one option:</p>
+            <p class="info-text">Choose one option (optional):</p>
             <div class="checkbox-group">
                 <input type="radio" name="additionalChoice" id="dropoff" value="dropoff">
                 <label for="dropoff">Drop-off (fold, pack)</label>
@@ -130,14 +130,18 @@
                 <input type="radio" name="additionalChoice" id="pickup" value="pickup">
                 <label for="pickup">Pick-up & Delivery</label>
             </div>
+            <div class="checkbox-group">
+                <input type="radio" name="additionalChoice" id="none" value="none" checked>
+                <label for="none">None</label>
+            </div>
             <div class="btn-group">
-                <button class="btn" onclick="showPage('serviceSelection')">Add Another Service</button>
-                <button class="btn btn-yellow" onclick="calculateTotal()">Finish & Calculate</button>
+                <button class="btn btn-secondary" onclick="addAnotherService()">Add Another Service</button>
+                <button class="btn" onclick="calculateTotal()">Finish & Calculate</button>
             </div>
         </div>
     </div>
 
-    <!-- Post items -->
+    <!-- Post Items -->
     <div id="postItemOptions" class="container hidden">
         <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2>What would you like to do next?</h2>
@@ -145,8 +149,8 @@
         <div class="input-section">
             <p class="info-text">You've added laundry items to your order. Choose your next step:</p>
             <div class="btn-group">
-                <button class="btn" onclick="showPage('serviceSelection')">Add Another Service</button>
-                <button class="btn btn-yellow" onclick="calculateTotal()">Finish & Calculate</button>
+                <button class="btn btn-secondary" onclick="addAnotherService()">Add Another Service</button>
+                <button class="btn" onclick="calculateTotal()">Finish & Calculate</button>
             </div>
         </div>
     </div>
@@ -157,7 +161,7 @@
         <h2>Order Summary</h2>
         <div class="member-badge" id="memberBadge7"></div>
         <div class="total-section" id="orderSummary"></div>
-        <button class="btn btn-secondary" onclick="startNewOrder()">Home</button>
+        <button class="btn btn-secondary" onclick="startNewOrder()">New Order</button>
     </div>
 
     <script src="script.js"></script>

@@ -131,13 +131,28 @@ function addItemsToOrder() {
     showPage('postItemOptions');
 }
 
+function addAnotherService() {
+    const additionalPage = document.getElementById('additionalServices');
+    if (!additionalPage.classList.contains('hidden')) {
+        const selected = document.querySelector('input[name="additionalChoice"]:checked');
+        if (selected && selected.value !== 'none') {
+            order.push({ service: selected.value, isMember });
+        }
+    }
+    const postItemPage = document.getElementById('postItemOptions');
+    if (!postItemPage.classList.contains('hidden')) {
+        // No additional services to add from post-item page
+    }
+    showPage('serviceSelection');
+}
+
 function calculateTotal() {
     if (order.length === 0) return alert('Please add at least one service');
 
     const additionalPage = document.getElementById('additionalServices');
     if (!additionalPage.classList.contains('hidden')) {
         const selected = document.querySelector('input[name="additionalChoice"]:checked');
-        if (selected) {
+        if (selected && selected.value !== 'none') {
             order.push({ service: selected.value, isMember });
         }
     }
