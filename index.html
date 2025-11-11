@@ -17,7 +17,8 @@
             <div class="badge">Tech Titans</div>
         </div>
 
-        <!-- Price List -->
+        <button class="btn btn-yellow" onclick="showPage('membershipSelection')">Calculate laundry cost →</button>
+
         <div class="price-section">
             <h2>Price List</h2>
             <div class="price-table">
@@ -44,13 +45,11 @@
                 </table>
             </div>
         </div>
-
-        <button class="btn" onclick="showMembershipSelection()">Calculate your laundry cost →</button>
     </div>
 
-    <!-- Membership Selection Page -->
+    <!-- Membership Selection -->
     <div id="membershipSelection" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('homepage')">← Back</button>
+        <button class="btn btn-back" onclick="showPage('homepage')">← Back</button>
         <h2>Choose Membership Type</h2>
         <div class="toggle-group">
             <button class="toggle-btn" onclick="selectMembership(false)">Non-Member</button>
@@ -58,11 +57,11 @@
         </div>
     </div>
 
-    <!-- Service Selection Page -->
+    <!-- Services page -->
     <div id="serviceSelection" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('membershipSelection')">← Back</button>
+        <button class="btn btn-back" onclick="showPage('membershipSelection')">← Back</button>
         <h2>Select a Service</h2>
-        <div id="membershipBadge" class="member-badge"></div>
+        <div class="member-badge" id="memberBadge"></div>
         <div class="service-grid">
             <div class="service-card" onclick="selectService('wash')">Wash</div>
             <div class="service-card" onclick="selectService('dry')">Dry</div>
@@ -72,95 +71,93 @@
             <div class="service-card" onclick="selectService('items')">Laundry Items</div>
         </div>
     </div>
-
-    <!-- Weight Input Page -->
+    
+    <!-- Weight input -->
     <div id="weightInput" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('serviceSelection')">← Back</button>
-        <h2 id="serviceTitle">Enter Weight</h2>
-        <div id="membershipBadgeWeight" class="member-badge"></div>
+        <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
+        <h2 id="serviceTitle"></h2>
+        <div class="member-badge" id="memberBadge2"></div>
         <div class="input-section">
             <div class="input-group">
                 <label for="weightKg">Weight (KG)</label>
                 <input type="number" id="weightKg" min="0" step="0.1" placeholder="Enter weight in KG">
             </div>
             <div id="dryOptions" class="hidden">
-                <label style="font-weight: bold; color: #11658c; margin: 15px 0; display: block;">Dryer Size:</label>
-                <div class="checkbox-group">
-                    <input type="radio" id="dry9kg" name="drySize" value="9" checked>
-                    <label for="dry9kg">9KG max</label>
-                </div>
-                <div class="checkbox-group">
-                    <input type="radio" id="dry14kg" name="drySize" value="14">
-                    <label for="dry14kg">14KG max</label>
-                </div>
-                <label style="font-weight: bold; color: #11658c; margin: 15px 0; display: block;">Drying Time:</label>
+                <label class="label-title">Drying Time:</label>
                 <div class="input-group">
-                    <input type="number" id="dryTime" min="10" step="10" value="10" placeholder="Time in minutes (multiples of 10)">
+                    <input type="number" id="dryTime" min="10" step="10" value="10" placeholder="Time in minutes">
                 </div>
             </div>
             <button class="btn" onclick="addService()">Add Service</button>
         </div>
     </div>
 
-    <!-- Laundry Items Page -->
+    <!-- Laundry items -->
     <div id="itemsPage" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('serviceSelection')">← Back</button>
+        <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2>Laundry Items</h2>
-        <div id="membershipBadgeItems" class="member-badge"></div>
+        <div class="member-badge" id="memberBadge3"></div>
         <div class="items-list" id="itemsList"></div>
-        <button class="btn" onclick="addItemsToOrder()" style="margin-top: 20px;">Add to Order</button>
+        <button class="btn" onclick="addItemsToOrder()">Add to Order</button>
     </div>
 
-    <!-- Additional Services Page -->
-    <div id="additionalServices" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('serviceSelection')">← Back</button>
-        <h2>Additional Services</h2>
-        <div id="membershipBadgeAdditional" class="member-badge"></div>
+    <!-- add superwash -->
+    <div id="additionalServicesWash" class="container hidden">
+        <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
+        <h2>Add superwash?</h2>
+        <div class="member-badge" id="memberBadge4"></div>
         <div class="input-section">
             <div class="checkbox-group">
-                <input type="checkbox" id="superwash" value="superwash">
+                <input type="checkbox" id="superwash">
                 <label for="superwash">Superwash</label>
             </div>
+            <button class="btn" onclick="proceedToDry()">Proceed to Dry →</button>
+        </div>
+    </div>
+
+    <!-- Additional Services -->
+    <div id="additionalServices" class="container hidden">
+        <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
+        <h2>Additional Services</h2>
+        <div class="member-badge" id="memberBadge5"></div>
+        <div class="input-section">
+            <p class="info-text">Choose one option:</p>
             <div class="checkbox-group">
-                <input type="checkbox" id="dropoff" value="dropoff">
+                <input type="radio" name="additionalChoice" id="dropoff" value="dropoff">
                 <label for="dropoff">Drop-off (fold, pack)</label>
             </div>
             <div class="checkbox-group">
-                <input type="checkbox" id="pickup" value="pickup">
+                <input type="radio" name="additionalChoice" id="pickup" value="pickup">
                 <label for="pickup">Pick-up & Delivery</label>
             </div>
-            <div style="display: flex; gap: 10px; margin-top: 30px;">
-                <button class="btn btn-secondary" onclick="askAnotherService()">Add Another Service</button>
-                <button class="btn" onclick="calculateTotal()">Finish & Calculate</button>
+            <div class="btn-group">
+                <button class="btn" onclick="showPage('serviceSelection')">Add Another Service</button>
+                <button class="btn btn-yellow" onclick="calculateTotal()">Finish & Calculate</button>
             </div>
         </div>
     </div>
 
-    <!-- idk -->
+    <!-- Post items -->
     <div id="postItemOptions" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('serviceSelection')">← Back</button>
+        <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2>What would you like to do next?</h2>
-        <div id="membershipBadgePostItems" class="member-badge"></div>
+        <div class="member-badge" id="memberBadge6"></div>
         <div class="input-section">
-            <p style="text-align:center; color:#11658c; font-size:18px; margin-bottom:20px;">
-                You’ve added laundry items to your order. Choose your next step:
-            </p>
-            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
-                <button class="btn btn-secondary" onclick="askAnotherService()">Add Another Service</button>
-                <button class="btn" onclick="calculateTotal()">Finish & Calculate</button>
+            <p class="info-text">You've added laundry items to your order. Choose your next step:</p>
+            <div class="btn-group">
+                <button class="btn" onclick="showPage('serviceSelection')">Add Another Service</button>
+                <button class="btn btn-yellow" onclick="calculateTotal()">Finish & Calculate</button>
             </div>
         </div>
     </div>
 
-    <!-- Total Calculation Page -->
+    <!-- Total -->
     <div id="totalPage" class="container hidden">
-        <button class="btn btn-back" onclick="goBack('serviceSelection')">← Back</button>
+        <button class="btn btn-back" onclick="showPage('serviceSelection')">← Back</button>
         <h2>Order Summary</h2>
-        <div id="membershipBadgeTotal" class="member-badge"></div>
+        <div class="member-badge" id="memberBadge7"></div>
         <div class="total-section" id="orderSummary"></div>
-        <div style="display: flex; gap: 10px;">
-            <button class="btn btn-secondary" onclick="startNewOrder()">New Order</button>
-        </div>
+        <button class="btn btn-secondary" onclick="startNewOrder()">Home</button>
     </div>
 
     <script src="script.js"></script>

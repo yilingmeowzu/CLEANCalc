@@ -29,7 +29,11 @@ body {
     justify-content: center;
 }
 
-/* Logo and Home */
+.hidden {
+    display: none !important;
+}
+
+/* Logo */
 .logo-section {
     text-align: center;
     margin-bottom: 40px;
@@ -65,7 +69,16 @@ body {
     margin-bottom: 40px;
 }
 
-/* buttons */
+.member-badge {
+    background: #d7bb45;
+    color: white;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
 .btn {
     background: #0094c7;
     color: white;
@@ -78,25 +91,12 @@ body {
     font-weight: bold;
 }
 
-.btn:hover,
-.btn:focus,
-.btn:active {
-    background: #0094c7;
-    color: white;
-    outline: none;
-}
-
 .btn-secondary {
     background: #d7bb45;
-    color: white;
 }
 
-.btn-secondary:hover,
-.btn-secondary:focus,
-.btn-secondary:active {
+.btn-yellow {
     background: #d7bb45;
-    color: white;
-    outline: none;
 }
 
 .btn-back {
@@ -107,7 +107,15 @@ body {
     font-size: 16px;
 }
 
-/* service cards */
+.btn-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Service */
 .service-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -128,15 +136,7 @@ body {
     font-size: 18px;
 }
 
-.service-card:hover,
-.service-card:focus,
-.service-card:active {
-    background: #48b7ec;
-    color: white;
-    outline: none;
-}
-
-/* input design */
+/* Input */
 .input-section {
     background: #f8f9fa;
     padding: 30px;
@@ -167,7 +167,14 @@ body {
     outline: none;
 }
 
-/* Checkbox and radio groups */
+.label-title {
+    font-weight: bold;
+    color: #11658c;
+    margin: 15px 0;
+    display: block;
+}
+
+/* Checkbox */
 .checkbox-group {
     display: flex;
     align-items: center;
@@ -187,7 +194,12 @@ body {
     cursor: pointer;
 }
 
-/* item Cards */
+/* Items */
+.items-list {
+    width: 100%;
+    max-width: 600px;
+}
+
 .item-card {
     background: #f8f9fa;
     padding: 20px;
@@ -228,14 +240,6 @@ body {
     font-weight: bold;
 }
 
-.qty-btn:hover,
-.qty-btn:focus,
-.qty-btn:active {
-    background: #0094c7;
-    color: white;
-    outline: none;
-}
-
 .qty-display {
     min-width: 40px;
     text-align: center;
@@ -243,7 +247,7 @@ body {
     font-size: 18px;
 }
 
-/* Total Summary */
+/* Total */
 .total-section {
     background: #0094c7;
     color: white;
@@ -269,7 +273,7 @@ body {
     border-top: 2px solid white;
 }
 
-/* Toggle buttons */
+/* Toggle */
 .toggle-group {
     display: flex;
     justify-content: center;
@@ -290,31 +294,7 @@ body {
     min-width: 200px;
 }
 
-.toggle-btn:hover,
-.toggle-btn:focus,
-.toggle-btn:active {
-    background: #e0e0e0;
-    color: #333;
-    outline: none;
-}
-
-.toggle-btn.active {
-    background: #0094c7;
-    color: white;
-}
-
-/* Items list */
-.items-list {
-    width: 100%;
-    max-width: 600px;
-}
-
-/* hidden */
-.hidden {
-    display: none !important;
-}
-
-/* headings */
+/* Headings */
 h2 {
     color: #0094c7;
     margin: 20px 0;
@@ -327,15 +307,10 @@ h2 {
     background: #f8f9fa;
     padding: 30px;
     border-radius: 20px;
-    margin-bottom: 30px;
+    margin-top: 30px;
     width: 100%;
     max-width: 800px;
     text-align: center;
-}
-
-.price-section h2 {
-    color: #0094c7;
-    margin-bottom: 20px;
 }
 
 .price-table {
@@ -363,13 +338,9 @@ h2 {
     background-color: #f2f2f2;
 }
 
-/* Membership Badge */
-.member-badge {
-    background: #0094c7;
-    color: white;
-    font-weight: bold;
-    padding: 8px 20px;
-    border-radius: 25px;
-    margin-bottom: 20px;
+.info-text {
     text-align: center;
+    color: #11658c;
+    font-size: 18px;
+    margin-bottom: 20px;
 }
